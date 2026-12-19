@@ -297,22 +297,32 @@ document.getElementById('summary-gender').innerText = document.getElementById('p
 function prevStep(step) { nextStep(step); }
 
 function evaluatePFT() {
-const fvc = parseFloat(document.getElementById('val-fvc').value) || 100;
-const mip = parseFloat(document.getElementById('val-mip').value) || 0;
-const mep = parseFloat(document.getElementById('val-mep').value) || 0;
-const pcf = parseFloat(document.getElementById('val-pcf').value) || 300;
+const fvcVal = document.getElementById('val-fvc').value.trim();
+const mipVal = document.getElementById('val-mip').value.trim();
+const mepVal = document.getElementById('val-mep').value.trim();
+const pcfVal = document.getElementById('val-pcf').value.trim();
+const snipVal = document.getElementById('val-snip').value.trim();
+
 const hasSymptoms = document.querySelectorAll('input[name="symptom"]:checked').length > 0;
 
-const pftPositive = (fvc < 80 && hasSymptoms) || (fvc < 50) || (mip < -60) || (mep < 40) || (pcf < 270);
+// فقط فیلدهایی که کاربر واقعاً پر کرده بررسی می‌شوند (با قدر مطلق برای جلوگیری از خطای منفی/مثبت)
+const fvcAbnormal = fvcVal !== "" && ((parseFloat(fvcVal) < 50) || (parseFloat(fvcVal) < 80 && hasSymptoms));
+const mipAbnormal = mipVal !== "" && Math.abs(parseFloat(mipVal)) < 60;
+const mepAbnormal = mepVal !== "" && Math.abs(parseFloat(mepVal)) < 40;
+const pcfAbnormal = pcfVal !== "" && parseFloat(pcfVal) < 270;
+const snipAbnormal = snipVal !== "" && Math.abs(parseFloat(snipVal)) < 40;
+
+const pftPositive = fvcAbnormal || mipAbnormal || mepAbnormal || pcfAbnormal || snipAbnormal;
 
 if (pftPositive) {
-showResult(true, "Initiate NIV", "Based on PFT criteria (FVC, MIP, MEP, or PCF), the patient meets criteria to initiate noninvasive ventilation.", "PFT Criteria Met");
+showResult(true, "Initiate NIV", "Based on PFT criteria (FVC, MIP, MEP, PCF, or SNIP), the patient meets criteria to initiate noninvasive ventilation.", "PFT Criteria Met");
 } else if (hasSymptoms) {
 nextStep(3);
 } else {
 showResult(false, "Schedule Follow-up", "PFT criteria are not met and no active symptoms were selected. Repeat PFT monitoring in 6 months.", "Routine Follow-up (6 months)");
 }
 }
+
 
 function evaluateONO() {
 const spo2Time = parseFloat(document.getElementById('val-spo2-time').value) || 0;
