@@ -1,199 +1,199 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>دستیار تصمیم‌گیری بالینی NIV در بیماران نوروماسکولار (NMD-NIV)</title>
+<title>NMD-NIV Clinical Decision Support Tool</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body { font-family: 'Vazirmatn', sans-serif; }
+body { font-family: 'Inter', sans-serif; }
 </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-p-4 md:p-8">
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8">
 
 <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
 
-<!-- هدر برنامه -->
+<!-- Header -->
 <div class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white p-6 md:p-8">
 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
 <div>
-<span class="bg-blue-500/30 text-blue-100 text-xs px-3 py-1 rounded-full font-medium">ابزار تصمیم‌گیری بالینی (Clinical Decision Support)</span>
-<h1 class="text-2xl md:text-3xl font-bold mt-2">مدیریت تهویه غیرتهاجمی (NIV) در بیماران NMD</h1>
-<p class="text-blue-200 text-sm mt-1">پروتکل ارزیابی و اندیکاسیون‌های شروع NIV بر اساس گایدلاین‌های معتبر ریه</p>
+<span class="bg-blue-500/30 text-blue-100 text-xs px-3 py-1 rounded-full font-medium">Clinical Decision Support Tool</span>
+<h1 class="text-2xl md:text-3xl font-bold mt-2">Noninvasive Ventilation (NIV) Management in NMD</h1>
+<p class="text-blue-200 text-sm mt-1">Respiratory assessment and NIV initiation criteria based on reference neuromuscular protocols</p>
 </div>
 <div class="bg-white/10 px-4 py-2 rounded-xl text-xs text-blue-100 border border-white/20">
-نسخه تخصصی پزشکان
+Physician Edition
 </div>
 </div>
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-3">
 
-<!-- ستون اصلی فرم و مراحل -->
-<div class="lg:col-span-2 p-6 md:p-8 border-b lg:border-b-0 lg:border-l border-slate-100">
+<!-- Main Wizard Column -->
+<div class="lg:col-span-2 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-slate-100">
 
-<!-- نشانگر مراحل -->
+<!-- Step Indicator -->
 <div class="flex items-center justify-between mb-8 pb-4 border-b border-slate-100 text-sm">
 <div id="step-ind-1" class="font-bold text-blue-600 flex items-center gap-1.5">
-<span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs">۱</span> پایه و علائم
+<span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs">1</span> Baseline & Symptoms
 </div>
 <div id="step-ind-2" class="text-slate-400 flex items-center gap-1.5">
-<span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">۲</span> تست PFT
+<span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">2</span> PFT
 </div>
 <div id="step-ind-3" class="text-slate-400 flex items-center gap-1.5">
-<span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">۳</span> ONO / ABG
+<span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">3</span> ONO / ABG
 </div>
 <div id="step-ind-4" class="text-slate-400 flex items-center gap-1.5">
-<span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">۴</span> PSG & نتیجه
+<span class="w-6 h-6 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs">4</span> PSG & Outcome
 </div>
 </div>
 
-<!-- فرم مرحله ۱ -->
+<!-- Step 1 -->
 <div id="form-step-1" class="space-y-6">
-<h3 class="text-lg font-bold text-slate-900 border-r-4 border-blue-600 pr-3">گام اول: اطلاعات بیمار، فنوتیپ NMD و علائم بالینی</h3>
+<h3 class="text-lg font-bold text-slate-900 border-l-4 border-blue-600 pl-3">Step 1: Patient Profile, NMD Phenotype & Symptoms</h3>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 <div>
-<label class="block text-xs font-semibold text-slate-600 mb-1">گروه سنی بیمار</label>
+<label class="block text-xs font-semibold text-slate-600 mb-1">Age Group</label>
 <select id="patient-age" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500">
-<option value="adult">بزرگسال (≥ ۱۲ سال)</option>
-<option value="pediatric">کودک (< ۱۲ سال)</option>
+<option value="adult">Adult (&ge; 12 years)</option>
+<option value="pediatric">Pediatric (&lt; 12 years)</option>
 </select>
 </div>
 <div>
-<label class="block text-xs font-semibold text-slate-600 mb-1">جنسیت (جهت آستانه SNIP)</label>
+<label class="block text-xs font-semibold text-slate-600 mb-1">Sex (for SNIP reference)</label>
 <select id="patient-gender" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500">
-<option value="male">مرد</option>
-<option value="female">زن</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
 </select>
 </div>
 <div>
-<label class="block text-xs font-semibold text-slate-600 mb-1">تشخیص نوروماسکولار (Phenotype)</label>
+<label class="block text-xs font-semibold text-slate-600 mb-1">NMD Phenotype</label>
 <select id="nmd-phenotype" onchange="updateClinicalPearl()" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-blue-500">
-<option value="ALS">ALS (اسکلروز جانبی آمیوتروفیک)</option>
-<option value="DMD">DMD / BMD (دیستروفی دوشن/بکر)</option>
-<option value="MG">Myasthenia Gravis (میاستنی گراویس)</option>
-<option value="SMA">SMA (آتروفی عضلانی نخاعی)</option>
-<option value="DM">Myotonic Dystrophy (دیستروفی میوتونیک)</option>
-<option value="Other">سایر میوپاتی‌ها / نوروپاتی‌ها</option>
+<option value="ALS">ALS (Amyotrophic Lateral Sclerosis)</option>
+<option value="DMD">DMD / BMD (Duchenne / Becker Muscular Dystrophy)</option>
+<option value="MG">Myasthenia Gravis</option>
+<option value="SMA">SMA (Spinal Muscular Atrophy)</option>
+<option value="DM">Myotonic Dystrophy</option>
+<option value="Other">Other Myopathies / Neuropathies</option>
 </select>
 </div>
 </div>
 
-<!-- کادر نکته بالینی اختصاصی بیماری -->
+<!-- Clinical Pearl Box -->
 <div id="clinical-pearl-box" class="bg-amber-50 border border-amber-200 p-4 rounded-xl text-xs text-amber-900 leading-relaxed">
-<span class="font-bold block mb-1">💡 نکته بالینی اختصاصی (Clinical Pearl):</span>
-<span id="pearl-text">در بیماران ALS، افت پیشرونده FVC و تضعیف عضلات تنفسی از ماه‌ها پیش از نارسایی آشکار رخ می‌دهد؛ پایش سریال بسیار حیاتی است.</span>
+<span class="font-bold block mb-1">Clinical Pearl:</span>
+<span id="pearl-text">In ALS, progressive FVC decline and respiratory muscle weakness often precede overt respiratory failure; serial monitoring is essential.</span>
 </div>
 
 <div class="space-y-3">
-<label class="block text-xs font-semibold text-slate-600">بررسی علائم بالینی (Symptoms²):</label>
+<label class="block text-xs font-semibold text-slate-600">Clinical Symptoms:</label>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
 <label class="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-slate-100">
-<input type="checkbox" name="symptom" value="Fatigue" class="w-4 h-4 text-blue-600 rounded"> خستگی مفرط (Fatigue)
+<input type="checkbox" name="symptom" value="Fatigue" class="w-4 h-4 text-blue-600 rounded"> Fatigue
 </label>
 <label class="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-slate-100">
-<input type="checkbox" name="symptom" value="Headache" class="w-4 h-4 text-blue-600 rounded"> سردرد صبحگاهی (Morning Headache)
+<input type="checkbox" name="symptom" value="Headache" class="w-4 h-4 text-blue-600 rounded"> Morning headache
 </label>
 <label class="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-slate-100">
-<input type="checkbox" name="symptom" value="Concentration" class="w-4 h-4 text-blue-600 rounded"> مشکلات تمرکز و حافظه
+<input type="checkbox" name="symptom" value="Concentration" class="w-4 h-4 text-blue-600 rounded"> Concentration or memory difficulties
 </label>
 <label class="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-slate-100">
-<input type="checkbox" name="symptom" value="Dyspnea" class="w-4 h-4 text-blue-600 rounded"> تنگی نفس یا ارتوپنه
+<input type="checkbox" name="symptom" value="Dyspnea" class="w-4 h-4 text-blue-600 rounded"> Shortness of breath or orthopnea
 </label>
 <label class="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-slate-100">
-<input type="checkbox" name="symptom" value="Snoring" class="w-4 h-4 text-blue-600 rounded"> خروپف، آپنه مشهود یا Gasping
+<input type="checkbox" name="symptom" value="Snoring" class="w-4 h-4 text-blue-600 rounded"> Snoring, gasping, or witnessed apneas
 </label>
 <label class="flex items-center gap-2 p-2 rounded-lg hover:bg-slate-50 cursor-pointer border border-slate-100">
-<input type="checkbox" name="symptom" value="Exacerbation" class="w-4 h-4 text-blue-600 rounded"> بستری به دلیل تشدید حاد ریوی
+<input type="checkbox" name="symptom" value="Exacerbation" class="w-4 h-4 text-blue-600 rounded"> Pulmonary exacerbation requiring admission
 </label>
 </div>
 </div>
 
 <div class="flex justify-end pt-4">
 <button onclick="nextStep(2)" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2.5 rounded-xl text-sm transition-all shadow-md shadow-blue-500/20">
-مرحله بعد: بررسی تست‌های PFT &rarr;
+Next: PFT Criteria &rarr;
 </button>
 </div>
 </div>
 
-<!-- فرم مرحله ۲ -->
+<!-- Step 2 -->
 <div id="form-step-2" class="space-y-6 hidden">
-<h3 class="text-lg font-bold text-slate-900 border-r-4 border-blue-600 pr-3">گام دوم: معیارهای تست عملکرد ریوی (PFT Criteria)</h3>
+<h3 class="text-lg font-bold text-slate-900 border-l-4 border-blue-600 pl-3">Step 2: PFT Criteria</h3>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
 <div>
-<label class="block font-semibold text-slate-600 mb-1">ظرفیت حیاتی اجباری (FVC %predicted)</label>
-<input type="number" id="val-fvc" placeholder="مثال: 65" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+<label class="block font-semibold text-slate-600 mb-1">FVC (% predicted)</label>
+<input type="number" id="val-fvc" placeholder="e.g., 65" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
 </div>
 <div>
-<label class="block font-semibold text-slate-600 mb-1">حداکثر فشار دمیندگی (MIP cmH₂O)</label>
-<input type="number" id="val-mip" placeholder="مثال: -55" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+<label class="block font-semibold text-slate-600 mb-1">MIP (cmH2O)</label>
+<input type="number" id="val-mip" placeholder="e.g., -55" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
 </div>
 <div>
-<label class="block font-semibold text-slate-600 mb-1">حداکثر فشار بازدمی (MEP cmH₂O)</label>
-<input type="number" id="val-mep" placeholder="مثال: -35" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+<label class="block font-semibold text-slate-600 mb-1">MEP (cmH2O)</label>
+<input type="number" id="val-mep" placeholder="e.g., -35" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
 </div>
 <div>
-<label class="block font-semibold text-slate-600 mb-1">جریان سرفه اوج (PCF L/min)</label>
-<input type="number" id="val-pcf" placeholder="مثال: 240" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+<label class="block font-semibold text-slate-600 mb-1">PCF (L/min)</label>
+<input type="number" id="val-pcf" placeholder="e.g., 240" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
 </div>
 <div class="md:col-span-2">
-<label class="block font-semibold text-slate-600 mb-1">فشار منفی الهامی از بینی (SNIP cmH₂O)</label>
-<input type="number" id="val-snip" placeholder="مثال: 60" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+<label class="block font-semibold text-slate-600 mb-1">SNIP (cmH2O)</label>
+<input type="number" id="val-snip" placeholder="e.g., 60" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
 </div>
 </div>
 
 <div class="flex justify-between pt-4">
-<button onclick="prevStep(1)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-5 py-2.5 rounded-xl text-sm">&larr; مرحله قبل</button>
-<button onclick="evaluatePFT()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2.5 rounded-xl text-sm shadow-md shadow-blue-500/20">ادامه ارزیابی &rarr;</button>
+<button onclick="prevStep(1)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-5 py-2.5 rounded-xl text-sm">&larr; Previous Step</button>
+<button onclick="evaluatePFT()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2.5 rounded-xl text-sm shadow-md shadow-blue-500/20">Continue Evaluation &rarr;</button>
 </div>
 </div>
 
-<!-- فرم مرحله ۳ -->
+<!-- Step 3 -->
 <div id="form-step-3" class="space-y-6 hidden">
-<h3 class="text-lg font-bold text-slate-900 border-r-4 border-blue-600 pr-3">گام سوم: اکسیمتری شبانه (ONO) یا گاز خون شریانی (ABG)</h3>
+<h3 class="text-lg font-bold text-slate-900 border-l-4 border-blue-600 pl-3">Step 3: Overnight Oximetry (ONO) or ABG</h3>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
 <div>
-<label class="block font-semibold text-slate-600 mb-1">درصد زمان خواب با SpO₂ ≤ 90%</label>
-<input type="number" id="val-spo2-time" placeholder="مثال: 3.5" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+<label class="block font-semibold text-slate-600 mb-1">Sleep time with SpO2 &le; 90% (%)</label>
+<input type="number" id="val-spo2-time" placeholder="e.g., 3.5" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
 </div>
 <div>
-<label class="block font-semibold text-slate-600 mb-1">فشار دی‌اکسید کربن خون (PaCO₂ mmHg)</label>
-<input type="number" id="val-paco2" placeholder="مثال: 48" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+<label class="block font-semibold text-slate-600 mb-1">PaCO2 on ABG (mmHg)</label>
+<input type="number" id="val-paco2" placeholder="e.g., 48" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
 </div>
 </div>
 
 <div class="flex justify-between pt-4">
-<button onclick="prevStep(2)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-5 py-2.5 rounded-xl text-sm">&larr; مرحله قبل</button>
-<button onclick="evaluateONO()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2.5 rounded-xl text-sm shadow-md shadow-blue-500/20">بررسی تست خواب (PSG) &rarr;</button>
+<button onclick="prevStep(2)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-5 py-2.5 rounded-xl text-sm">&larr; Previous Step</button>
+<button onclick="evaluateONO()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2.5 rounded-xl text-sm shadow-md shadow-blue-500/20">Check PSG Criteria &rarr;</button>
 </div>
 </div>
 
-<!-- فرم مرحله ۴ -->
+<!-- Step 4 -->
 <div id="form-step-4" class="space-y-6 hidden">
-<h3 class="text-lg font-bold text-slate-900 border-r-4 border-blue-600 pr-3">گام چهارم: پلی‌سومنوگرافی کامل (PSG Criteria)</h3>
+<h3 class="text-lg font-bold text-slate-900 border-l-4 border-blue-600 pl-3">Step 4: Full Polysomnography (PSG) Criteria</h3>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
 <div>
-<label class="block font-semibold text-slate-600 mb-1">شاخص آپنه-هیپوپنه (AHI events/h)</label>
-<input type="number" id="val-ahI" placeholder="مثال: 6" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+<label class="block font-semibold text-slate-600 mb-1">AHI (events/h)</label>
+<input type="number" id="val-ahI" placeholder="e.g., 6" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
 </div>
 <div>
-<label class="block font-semibold text-slate-600 mb-1">افت ممتد اشباع اکسیژن (SpO₂ ≤ 88% min)</label>
-<input type="number" id="val-spo2-drop" placeholder="مثال: 6" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
+<label class="block font-semibold text-slate-600 mb-1">Continuous SpO2 &le; 88% (min)</label>
+<input type="number" id="val-spo2-drop" placeholder="e.g., 6" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5">
 </div>
 </div>
 
 <div class="flex justify-between pt-4">
-<button onclick="prevStep(3)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-5 py-2.5 rounded-xl text-sm">&larr; مرحله قبل</button>
-<button onclick="finalizeAssessment()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-6 py-2.5 rounded-xl text-sm shadow-md shadow-emerald-500/20">صدور تصمیم نهایی بالینی ✓</button>
+<button onclick="prevStep(3)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-5 py-2.5 rounded-xl text-sm">&larr; Previous Step</button>
+<button onclick="finalizeAssessment()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-6 py-2.5 rounded-xl text-sm shadow-md shadow-emerald-500/20">Generate Final Recommendation</button>
 </div>
 </div>
 
-<!-- بخش نمایش نتیجه قطعی -->
+<!-- Result Section -->
 <div id="result-section" class="hidden space-y-6">
 <div id="result-banner" class="p-5 rounded-2xl border">
 <h4 id="result-title" class="text-lg font-bold mb-1"></h4>
@@ -202,42 +202,42 @@ body { font-family: 'Vazirmatn', sans-serif; }
 
 <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
 <div class="flex justify-between items-center mb-2">
-<span class="text-xs font-bold text-slate-600">گزارش استاندارد پزشکی (Clinical Summary):</span>
-<button onclick="copySummary()" class="text-xs bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700 transition-all">کپی گزارش</button>
+<span class="text-xs font-bold text-slate-600">Clinical Summary:</span>
+<button onclick="copySummary()" class="text-xs bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700 transition-all">Copy Summary</button>
 </div>
 <textarea id="clinical-summary-text" readonly class="w-full h-32 bg-white border border-slate-200 rounded-lg p-3 text-xs font-mono text-slate-700 resize-none"></textarea>
 </div>
 
-<button onclick="resetApp()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium py-2.5 rounded-xl text-sm transition-all">شروع ارزیابی جدید</button>
+<button onclick="resetApp()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium py-2.5 rounded-xl text-sm transition-all">Start New Assessment</button>
 </div>
 
 </div>
 
-<!-- ستون کناری: ردیاب زنده مسیر و وضعیت بیمار -->
+<!-- Sidebar -->
 <div class="bg-slate-50/50 p-6 md:p-8 flex flex-col justify-between">
 <div class="space-y-6">
 <div>
-<h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">پروفایل جاری بیمار</h4>
+<h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Current Patient Profile</h4>
 <div class="bg-white p-4 rounded-xl border border-slate-200/80 shadow-sm space-y-2 text-xs">
-<div class="flex justify-between"><span class="text-slate-500">گروه سنی:</span> <span id="summary-age" class="font-semibold text-slate-700">بزرگسال</span></div>
-<div class="flex justify-between"><span class="text-slate-500">جنسیت:</span> <span id="summary-gender" class="font-semibold text-slate-700">مرد</span></div>
-<div class="flex justify-between"><span class="text-slate-500">فنوتیپ NMD:</span> <span id="summary-nmd" class="font-semibold text-blue-600">ALS</span></div>
+<div class="flex justify-between"><span class="text-slate-500">Age Group:</span> <span id="summary-age" class="font-semibold text-slate-700">Adult (&ge; 12 years)</span></div>
+<div class="flex justify-between"><span class="text-slate-500">Sex:</span> <span id="summary-gender" class="font-semibold text-slate-700">Male</span></div>
+<div class="flex justify-between"><span class="text-slate-500">NMD Phenotype:</span> <span id="summary-nmd" class="font-semibold text-blue-600">ALS</span></div>
 </div>
 </div>
 
 <div>
-<h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">ردیاب مسیر الگوریتم</h4>
+<h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Algorithm Pathway Tracker</h4>
 <div id="pathway-tracker" class="space-y-2 text-xs text-slate-600">
-<div class="flex items-center gap-2 text-blue-600 font-medium">✓ گام ۱: ثبت اطلاعات و علائم بالینی</div>
-<div class="flex items-center gap-2 text-slate-300">○ گام ۲: ارزیابی PFT</div>
-<div class="flex items-center gap-2 text-slate-300">○ گام ۳: سنجش ONO/ABG</div>
-<div class="flex items-center gap-2 text-slate-300">○ گام ۴: پلی‌سومنوگرافی</div>
+<div class="flex items-center gap-2 text-blue-600 font-medium">&#10003; Step 1: Baseline &amp; symptoms</div>
+<div class="flex items-center gap-2 text-slate-300">&#9675; Step 2: PFT assessment</div>
+<div class="flex items-center gap-2 text-slate-300">&#9675; Step 3: ONO / ABG evaluation</div>
+<div class="flex items-center gap-2 text-slate-300">&#9675; Step 4: Polysomnography</div>
 </div>
 </div>
 </div>
 
 <div class="mt-8 pt-6 border-t border-slate-200/60 text-[11px] text-slate-400 leading-relaxed">
-این ابزار مطابق با الگوریتم‌های مرجع کنترل تنفسی بیماران نوروماسکولار طراحی شده و تصمیم نهایی بر عهده پزشک معالج است.
+This tool supports neuromuscular respiratory decision-making based on reference pathways; final clinical responsibility remains with the treating physician.
 </div>
 </div>
 
@@ -246,32 +246,31 @@ body { font-family: 'Vazirmatn', sans-serif; }
 
 <script>
 const clinicalPearls = {
-ALS: "در بیماران ALS، افت پیشرونده FVC و تضعیف عضلات تنفسی از ماه‌ها پیش از نارسایی آشکار رخ می‌دهد؛ پایش سریال بسیار حیاتی است.",
-DMD: "در دیستروفی دوشن (DMD)، شروع NIV پس از افت FVC زیر ۵۰٪ یا بروز هایپرکاپنی شبانه به طور معناداری طول عمر و کیفیت زندگی را بهبود می‌دهد.",
-MG: "در میاستنی گراویس، بحران تنفسی می‌تواند به طور ناگهانی رخ دهد؛ پایش مکرر FVC و PCF در افت قدرت عضلانی الزامی است.",
-SMA: "در SMA، پاکسازی ترشحات و سنجش دقیق PCF در کنار پارامترهای حجم ریوی نقش کلیدی در پیشگیری از آتلکتازی دارد.",
-DM: "در دیستروفی میوتونیک، اختلالات تنفس در خواب و پاسخ مرکزی ضعیف به CO₂ شایع است؛ بررسی PSG اهمیت بالایی دارد.",
-Other: "در سایر میوپاتی‌ها، ترکیب علائم بالینی صبحگاهی با تست‌های عضلات دم و بازدم راهنمای اصلی شروع حمایت تهویه‌ای است."
+ALS: "In ALS, progressive FVC decline and respiratory muscle weakness often precede overt respiratory failure; serial monitoring is essential.",
+DMD: "In DMD, initiating NIV after FVC falls below 50% or nocturnal hypercapnia develops significantly improves survival and quality of life.",
+MG: "In myasthenia gravis, respiratory crisis can develop abruptly; frequent FVC and PCF monitoring is critical during weakness flares.",
+SMA: "In SMA, secretion clearance and PCF measurement alongside lung volumes play a key role in preventing atelectasis.",
+DM: "In myotonic dystrophy, sleep-related breathing disorders and blunted CO2 drive are common; PSG evaluation is important.",
+Other: "In other myopathies, combining morning symptoms with inspiratory and expiratory muscle testing guides timely ventilatory support."
 };
 
 function updateClinicalPearl() {
 const val = document.getElementById('nmd-phenotype').value;
 document.getElementById('pearl-text').innerText = clinicalPearls[val] || clinicalPearls['Other'];
-document.getElementById('summary-nmd').innerText = document.getElementById('nmd-phenotype').options[document.getElementById('nmd-phenotype').selectedIndex].text.split(' ')[0];
+document.getElementById('summary-nmd').innerText = val;
 }
 
 function nextStep(step) {
 document.querySelectorAll('[id^="form-step-"]').forEach(el => el.classList.add('hidden'));
 document.getElementById(`form-step-${step}`).classList.remove('hidden');
 
-// به‌روزرسانی نوار بالا
-for(let i=1; i<=4; i++) {
-let ind = document.getElementById(`step-ind-${i}`);
-if(i < step) {
+for (let i = 1; i <= 4; i++) {
+const ind = document.getElementById(`step-ind-${i}`);
+if (i < step) {
 ind.className = "text-emerald-600 font-bold flex items-center gap-1.5";
 ind.querySelector('span').className = "w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs";
 ind.querySelector('span').innerText = "✓";
-} else if(i === step) {
+} else if (i === step) {
 ind.className = "font-bold text-blue-600 flex items-center gap-1.5";
 ind.querySelector('span').className = "w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs";
 ind.querySelector('span').innerText = i;
@@ -282,17 +281,15 @@ ind.querySelector('span').innerText = i;
 }
 }
 
-// به‌روزرسانی ردیاب
 let trackerHTML = "";
-const stepsNames = ["ثبت اطلاعات و علائم بالینی", "ارزیابی تست PFT", "سنجش ONO/ABG", "پلی‌سومنوگرافی کامل"];
-for(let i=1; i<=4; i++) {
-if(i < step) trackerHTML += `<div class="flex items-center gap-2 text-emerald-600 font-medium">✓ گام ${i}: ${stepsNames[i-1]}</div>`;
-else if(i === step) trackerHTML += `<div class="flex items-center gap-2 text-blue-600 font-medium">○ گام ${i}: ${stepsNames[i-1]}</div>`;
-else trackerHTML += `<div class="flex items-center gap-2 text-slate-300">○ گام ${i}: ${stepsNames[i-1]}</div>`;
+const stepsNames = ["Baseline & symptoms", "PFT assessment", "ONO / ABG evaluation", "Polysomnography"];
+for (let i = 1; i <= 4; i++) {
+if (i < step) trackerHTML += `<div class="flex items-center gap-2 text-emerald-600 font-medium">&#10003; Step ${i}: ${stepsNames[i-1]}</div>`;
+else if (i === step) trackerHTML += `<div class="flex items-center gap-2 text-blue-600 font-medium">&#9675; Step ${i}: ${stepsNames[i-1]}</div>`;
+else trackerHTML += `<div class="flex items-center gap-2 text-slate-300">&#9675; Step ${i}: ${stepsNames[i-1]}</div>`;
 }
 document.getElementById('pathway-tracker').innerHTML = trackerHTML;
 
-// آپدیت خلاصه پروفایل
 document.getElementById('summary-age').innerText = document.getElementById('patient-age').options[document.getElementById('patient-age').selectedIndex].text;
 document.getElementById('summary-gender').innerText = document.getElementById('patient-gender').options[document.getElementById('patient-gender').selectedIndex].text;
 }
@@ -300,55 +297,52 @@ document.getElementById('summary-gender').innerText = document.getElementById('p
 function prevStep(step) { nextStep(step); }
 
 function evaluatePFT() {
-let fvc = parseFloat(document.getElementById('val-fvc').value) || 100;
-let mip = parseFloat(document.getElementById('val-mip').value) || 0;
-let mep = parseFloat(document.getElementById('val-mep').value) || 0;
-let pcf = parseFloat(document.getElementById('val-pcf').value) || 300;
-let snip = parseFloat(document.getElementById('val-snip').value) || 80;
+const fvc = parseFloat(document.getElementById('val-fvc').value) || 100;
+const mip = parseFloat(document.getElementById('val-mip').value) || 0;
+const mep = parseFloat(document.getElementById('val-mep').value) || 0;
+const pcf = parseFloat(document.getElementById('val-pcf').value) || 300;
+const hasSymptoms = document.querySelectorAll('input[name="symptom"]:checked').length > 0;
 
-let hasSymptoms = document.querySelectorAll('input[name="symptom"]:checked').length > 0;
+const pftPositive = (fvc < 80 && hasSymptoms) || (fvc < 50) || (mip < -60) || (mep < 40) || (pcf < 270);
 
-// شرط PFT مثبت
-let pftPositive = (fvc < 80 && hasSymptoms) || (fvc < 50) || (mip < -60) || (mep < 40) || (pcf < 270);
-
-if(pftPositive) {
-showResult(true, "Initiate NIV (شروع تهویه غیرتهاجمی تایید شد)", "بر اساس معیارهای تست عملکرد ریوی (FVC/MIP/MEP/PCF)، بیمار واجد شرایط قطعی برای شروع NIV می‌باشد.", "PFT Criteria Met");
-} else if(hasSymptoms) {
-nextStep(3); // رفتن به ONO / ABG
+if (pftPositive) {
+showResult(true, "Initiate NIV", "Based on PFT criteria (FVC, MIP, MEP, or PCF), the patient meets criteria to initiate noninvasive ventilation.", "PFT Criteria Met");
+} else if (hasSymptoms) {
+nextStep(3);
 } else {
-showResult(false, "پیگیری دوره‌ای (Schedule Follow-up)", "معیارهای PFT نرمال بوده و علامت بالینی فعالی گزارش نشده است. پایش سریال PFT هر ۶ ماه توصیه می‌شود.", "Routine Follow-up (6 months)");
+showResult(false, "Schedule Follow-up", "PFT criteria are not met and no active symptoms were selected. Repeat PFT monitoring in 6 months.", "Routine Follow-up (6 months)");
 }
 }
 
 function evaluateONO() {
-let spo2Time = parseFloat(document.getElementById('val-spo2-time').value) || 0;
-let paco2 = parseFloat(document.getElementById('val-paco2').value) || 40;
+const spo2Time = parseFloat(document.getElementById('val-spo2-time').value) || 0;
+const paco2 = parseFloat(document.getElementById('val-paco2').value) || 40;
 
-if(spo2Time > 2 || paco2 > 45) {
-showResult(true, "Initiate NIV (شروع تهویه غیرتهاجمی تایید شد)", "بر اساس نتایج اکسیمتری شبانه یا گاز خون شریانی (احتباس CO₂ یا افت SpO₂)، شروع NIV اندیکاسیون دارد.", "ONO/ABG Criteria Met");
+if (spo2Time > 2 || paco2 > 45) {
+showResult(true, "Initiate NIV", "Based on nocturnal oximetry or ABG findings (CO2 retention or SpO2 desaturation), NIV initiation is indicated.", "ONO/ABG Criteria Met");
 } else {
-nextStep(4); // رفتن به PSG
+nextStep(4);
 }
 }
 
 function finalizeAssessment() {
-let ahi = parseFloat(document.getElementById('val-ahI').value) || 0;
-let spo2Drop = parseFloat(document.getElementById('val-spo2-drop').value) || 0;
+const ahi = parseFloat(document.getElementById('val-ahI').value) || 0;
+const spo2Drop = parseFloat(document.getElementById('val-spo2-drop').value) || 0;
 
-if(ahi >= 5 || spo2Drop >= 5) {
-showResult(true, "Initiate NIV (شروع تهویه غیرتهاجمی تایید شد)", "نتایج پلی‌سومنوگرافی معیارهای اختلال تنفسی مرتبط با خواب را تایید کرده و شروع NIV الزامی است.", "PSG Criteria Met");
+if (ahi >= 5 || spo2Drop >= 5) {
+showResult(true, "Initiate NIV", "Polysomnography criteria for sleep-disordered breathing are met; NIV initiation is indicated.", "PSG Criteria Met");
 } else {
-showResult(false, "پیگیری و پایش بالینی مستمر", "یافته‌های پلی‌سومنوگرافی در آستانه بحرانی نیستند؛ ادامه پایش بالینی و بررسی مجدد در صورت تغییر علائم توصیه می‌شود.", "Monitor & Follow-up");
+showResult(false, "Monitor & Follow-up", "Polysomnography findings are below threshold; continue clinical monitoring and reassess if symptoms change.", "Monitor & Follow-up");
 }
 }
 
 function showResult(isPositive, title, desc, clinicalCode) {
 document.querySelectorAll('[id^="form-step-"]').forEach(el => el.classList.add('hidden'));
-let resSec = document.getElementById('result-section');
+const resSec = document.getElementById('result-section');
 resSec.classList.remove('hidden');
 
-let banner = document.getElementById('result-banner');
-if(isPositive) {
+const banner = document.getElementById('result-banner');
+if (isPositive) {
 banner.className = "p-5 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-900";
 } else {
 banner.className = "p-5 rounded-2xl border bg-blue-50 border-blue-200 text-blue-900";
@@ -357,21 +351,21 @@ banner.className = "p-5 rounded-2xl border bg-blue-50 border-blue-200 text-blue-
 document.getElementById('result-title').innerText = title;
 document.getElementById('result-desc').innerText = desc;
 
-let summary = `CLINICAL ASSESSMENT SUMMARY (NMD-NIV Protocol)
+const summary = `CLINICAL ASSESSMENT SUMMARY (NMD-NIV Protocol)
 ----------------------------------------
 Phenotype: ${document.getElementById('nmd-phenotype').value}
 Age Group: ${document.getElementById('patient-age').value}
 Decision Outcome: ${clinicalCode}
-Timestamp: ${new Date().toLocaleDateString('fa-IR')}`;
+Date: ${new Date().toLocaleDateString('en-US')}`;
 
 document.getElementById('clinical-summary-text').value = summary;
 }
 
 function copySummary() {
-let text = document.getElementById('clinical-summary-text');
+const text = document.getElementById('clinical-summary-text');
 text.select();
 navigator.clipboard.writeText(text.value);
-alert("گزارش بالینی با موفقیت کپی شد.");
+alert("Clinical summary copied.");
 }
 
 function resetApp() {
